@@ -1,0 +1,25 @@
+name: "Test bundle (macOS) for #14174"
+
+on:
+  push:
+    branches:
+      - test/14174-bundle-macos
+
+jobs:
+  bundle-macos-arm64:
+    uses: ./.github/workflows/bundle-macos.yml
+    permissions:
+      contents: read
+    with:
+      target: aarch64-apple-darwin
+      package_desktop: true
+      signing: false
+
+  bundle-macos-x64:
+    uses: ./.github/workflows/bundle-macos.yml
+    permissions:
+      contents: read
+    with:
+      target: x86_64-apple-darwin
+      package_desktop: true
+      signing: false
